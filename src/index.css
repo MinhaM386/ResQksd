@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@theme {
+  --color-resq-green: #145A32;
+  --color-resq-dark: #0B3D2E;
+  --color-resq-light: #E8F5E9;
+  --color-resq-background: #F5F7F8;
+  --color-resq-red: #DC2626;
+  --color-resq-amber: #F59E0B;
+  --color-resq-blue: #2563EB;
+}
+*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh;background:#f5f7f6}
