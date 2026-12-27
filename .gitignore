@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.venv/
+.backups/
+.credentials/
 
 # Editor directories and files
 .vscode/*
@@ -22,3 +26,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local source datasets and generated review exports may contain sensitive data
+/data/raw/
+/exports/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,7 @@
+# Frontend integration
+
+The React/Vite interface retains the existing styling and uses `/api/v1` through the development proxy. Authentication uses backend accounts; access and refresh tokens are held in tab memory, and logout clears the workspace. Reloading the tab requires signing in again. The server remains responsible for authorization.
+
+Connected views include role-scoped dashboards, incident submission and coordinator lifecycle actions, unit and stock availability and assignment, incident status history, field acceptance and progress, camp status and verified capacity, internal notifications, department messages, reports and an SVG plot of actual facility and incident coordinates. Unknown values are displayed as unknown. The plot is not a street map or routing service. SSE delivers an authenticated unread-count update; messages are internal only and no SMS or email is sent.
+
+The interface currently does not provide camp resource requests, field-report browsing, incident filters, full GIS basemaps, routing, preparedness content, photo uploads, account recovery or email verification. Existing backend endpoints may support some of these workflows; absence of a frontend control does not mean an action succeeded. Facility and incident display is capped as shown on the map. Missing fire and police inventory datasets remain missing. Deployment needs migration 0009 and its backend permissions before the Phase 5C code can run against the main database.

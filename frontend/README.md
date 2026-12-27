@@ -1,32 +1,7 @@
-# React + TypeScript + Vite
+# ResQksd frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The React/Vite frontend uses the ResQksd backend and preserves the existing visual design. Install with `npm ci`, then run `npm run dev` from this directory. By default Vite serves http://127.0.0.1:5173 and proxies `/api` to http://127.0.0.1:3000. Start the backend separately using its README. The live Phase 5C interface requires the backend built with Phase 5C and approved migration 0009 applied to its database.
 
-Currently, two official plugins are available:
+Tokens stay in memory in the current browser tab; reload ends the session. Sign out when finished. Coordinates are shown as a point plot without a basemap or routing; unknown availability is not treated as zero. Notifications and department messages are internal; no emergency SMS or email is sent. See `../backend/docs/frontend-integration.md` for supported workflows and limitations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Use `npm run lint` and `npm run build` for local checks. `npm run test:e2e` requires the dedicated synthetic test cluster and test servers and refuses a non-test socket. Never run synthetic workflows against the main database.
