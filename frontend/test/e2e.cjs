@@ -82,7 +82,7 @@ async function main(){
   const assignment=(await db.query('SELECT a.assignment_id FROM response.dispatch_assignment a JOIN response.dispatch d USING(dispatch_id) WHERE d.incident_id=$1 ORDER BY a.assigned_at DESC LIMIT 1',[incident])).rows[0].assignment_id;
   phase='field response and notifications';
   await signOut();await signIn(fieldEmail);
-  await page.getByRole('button',{name:'Notifications',exact:true}).click();
+  await page.locator('nav').getByRole('button',{name:/Notifications/}).click();
   await page.getByText('assignment.created',{exact:true}).first().waitFor();
   await page.getByRole('button',{name:'Dispatches',exact:true}).click();
   const task=page.locator('.live-assignment').filter({hasText:assignment});

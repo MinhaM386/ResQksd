@@ -1,6 +1,6 @@
 # Teammate synthetic testing setup
 
-> **Validation status:** The database migration order, synthetic seed, account setup and API components have been exercised on a separate local PostgreSQL cluster. Docker is not available in the environment where this was prepared, so the Compose image build, startup, restart and reset have **not yet been verified** on Docker Desktop, macOS, Windows or Apple Silicon. PowerShell syntax and credential/start-stop logic were checked on macOS with a simulated Docker CLI, including a path with spaces and rejection of remote Docker hosts. This does not verify Windows PowerShell or Docker Desktop. Treat the instructions below as a candidate setup until those tests are completed.
+> **Validation status:** The Compose stack has been built and tested with Docker Desktop on macOS ARM64, including migrations, role logins, browser and API workflows, restart persistence and a synthetic-volume reset. Windows/WSL 2 and an AMD64 build have not yet been run; the Windows instructions require verification on the teammate’s laptop.
 
 This environment is for fictional training data only. It has its own Compose network, database container and named volume; no service is configured to connect to an existing ResQksd database. Database port 5432 is not published to the host. Frontend and backend ports bind to loopback only. Do not enter actual personal data or emergency reports.
 
@@ -26,7 +26,14 @@ Keep the checkout and `portable/private/` in a folder accessible only to the tes
 
 ## Windows first start
 
-Clone the project and change into its directory in PowerShell:
+For the supplied ZIP, save it to Downloads, then extract it into a private folder and change into the project directory in PowerShell:
+
+```powershell
+Expand-Archive -LiteralPath "$HOME\Downloads\ResQksd_Synthetic_Testing.zip" -DestinationPath "$HOME\ResQksd-test"
+Set-Location "$HOME\ResQksd-test\ResQksd"
+```
+
+Alternatively, if you have access to the private Git repository:
 
 ```powershell
 git clone https://github.com/MinhaM386/ResQksd.git
@@ -51,14 +58,14 @@ To restart, run `start-testing.ps1` again. The scripts use their own location, s
 
 ## macOS first start
 
-On the MacBook, install and start Docker Desktop. Git and Python 3 are also needed for these macOS commands. From the project root:
+On the MacBook, install and start Docker Desktop. Git and Python 3 are also needed for these macOS commands. If `docker` is not on the shell PATH, run `export PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"`. From the project root:
 
 ```sh
 python3 portable/generate_secrets.py
 docker compose --env-file portable/private/stack.env -f compose.synthetic.yml up --build -d
 ```
 
-The Python command is one-time and refuses to overwrite credentials. Apple Silicon uses ARM64; Windows x86-64 uses AMD64. Published manifests for the selected [PostgreSQL](https://github.com/docker-library/official-images/blob/master/library/postgres) and [Node](https://github.com/docker-library/official-images/blob/master/library/node) base tags list both architectures. The PostGIS package is installed inside the PostgreSQL image. The base-image tags and apt packages are not pinned to immutable digests, so builds can pick up upstream updates and are not bit-for-bit reproducible. **The project images have not yet been built or run on either architecture**, so this is not a cross-platform compatibility guarantee.
+The Python command is one-time and refuses to overwrite credentials. Apple Silicon uses ARM64; Windows x86-64 uses AMD64. Published manifests for the selected [PostgreSQL](https://github.com/docker-library/official-images/blob/master/library/postgres) and [Node](https://github.com/docker-library/official-images/blob/master/library/node) base tags list both architectures. The PostGIS package is installed inside the PostgreSQL image. The base-image tags and apt packages are not pinned to immutable digests, so builds can pick up upstream updates and are not bit-for-bit reproducible. **The project images have been built and run on ARM64 only**; an AMD64 build and Windows runtime test remain outstanding.
 
 ## Check startup
 
@@ -76,7 +83,7 @@ The one-time `initialize-accounts` service is expected to exit successfully. If 
 docker compose --env-file portable/private/stack.env -f compose.synthetic.yml logs initialize-accounts
 ```
 
-Do not publish `docker inspect` or resolved Compose configuration: the container environment contains test credentials. Initialization applies migrations `0001`–`0009` and creates fictional facilities, resources, accounts and scenarios. Since the Compose stack has not yet been run, that behavior requires runtime verification.
+Do not publish `docker inspect` or resolved Compose configuration: the container environment contains test credentials. Initialization applies migrations `0001`–`0009` and creates fictional facilities, resources, accounts and scenarios. This initialization was verified on the macOS ARM64 test stack.
 
 ## URLs and test accounts
 
