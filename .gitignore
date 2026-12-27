@@ -32,3 +32,6 @@ dist-ssr
 /exports/
 __pycache__/
 *.py[cod]
+
+# Locally generated credentials for the disposable teammate environment
+/portable/private/

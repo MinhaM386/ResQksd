@@ -1,0 +1,14 @@
+.git
+**/node_modules
+**/dist
+.venv
+.env
+**/.env
+.credentials
+.backups
+data
+exports
+**/__pycache__
+portable/private
+*.dump
+*.backup

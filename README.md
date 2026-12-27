@@ -57,7 +57,7 @@ Sign in with an existing administrator account. Tokens are kept in browser-tab m
 
 ## Test safely
 
-Use the separate synthetic environment for incident, assignment, availability, message and relief changes. The current local setup uses frontend port `35173`, backend port `35439` and an isolated PostgreSQL cluster on port `55439`; it is temporary and may need to be recreated if its files are removed. The [manual testing guide](docs/manual-testing-guide.md) has its startup instructions, account setup and page-by-page checklist. Do not enter real personal information in synthetic tests or create test emergencies in the main database.
+Use the separate synthetic environment for incident, assignment, availability, message and relief changes. The current local setup uses frontend port `35173`, backend port `35439` and an isolated PostgreSQL cluster on port `55439`; it is temporary and may need to be recreated if its files are removed. The [manual testing guide](docs/manual-testing-guide.md) has its startup instructions, account setup and page-by-page checklist. A separate [portable teammate setup](docs/teammate-testing-setup.md) is being prepared; its Docker build and cross-platform operation still require verification. Do not enter real personal information in synthetic tests or create test emergencies in the main database.
 
 Automated checks include backend lint, typecheck, unit and isolated integration tests, a frontend build, and a synthetic browser workflow. Isolated test scripts require the dedicated test environment; see [backend testing](backend/docs/testing.md). Stock controls have not yet been covered by the browser workflow.
 

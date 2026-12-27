@@ -1,0 +1,71 @@
+name: resqksd-synthetic
+services:
+  db:
+    build:
+      context: .
+      dockerfile: portable/db/Dockerfile
+    environment:
+      POSTGRES_USER: synthetic_admin
+      POSTGRES_DB: resqksd_synthetic
+      POSTGRES_PASSWORD: ${SYNTHETIC_DB_ADMIN_PASSWORD:?Generate portable credentials first}
+      BACKEND_DB_PASSWORD: ${BACKEND_DB_PASSWORD:?Generate portable credentials first}
+    volumes:
+      - synthetic_pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U synthetic_admin -d resqksd_synthetic"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+  initialize-accounts:
+    build:
+      context: .
+      dockerfile: portable/backend/Dockerfile
+    command: ["node", "seed.cjs"]
+    environment:
+      SYNTHETIC_DB_ADMIN_PASSWORD: ${SYNTHETIC_DB_ADMIN_PASSWORD:?Generate portable credentials first}
+    volumes:
+      - ./portable/private/accounts.json:/run/synthetic/accounts.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+  backend:
+    build:
+      context: .
+      dockerfile: portable/backend/Dockerfile
+    command: ["sh", "-c", "cp /run/synthetic/backend.pgpass /tmp/backend.pgpass && chmod 600 /tmp/backend.pgpass && exec node dist/main.js"]
+    environment:
+      NODE_ENV: test
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_URL: postgresql://resqksd_backend_login@db:5432/resqksd_synthetic
+      PGPASSFILE: /tmp/backend.pgpass
+      CORS_ORIGINS: http://127.0.0.1:5174
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Generate portable credentials first}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Generate portable credentials first}
+    volumes:
+      - ./portable/private/backend.pgpass:/run/synthetic/backend.pgpass:ro
+    ports:
+      - "127.0.0.1:3001:3000"
+    depends_on:
+      initialize-accounts:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/v1/health/ready').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  frontend:
+    build:
+      context: .
+      dockerfile: portable/frontend/Dockerfile
+    environment:
+      RESQKSD_DEV_BACKEND: http://backend:3000
+    ports:
+      - "127.0.0.1:5174:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  synthetic_pg:
