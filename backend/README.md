@@ -38,4 +38,4 @@ database identity, authentication tables and role seeds.
 
 See [architecture](docs/architecture.md), [API](docs/api.md),
 [authentication and database access](docs/security.md), and [testing](docs/testing.md).
-The [frontend integration notes](docs/frontend-integration.md) describe implemented workflows and limitations. Migration 0008 is applied locally. Phase 5C requires migration 0009, which is tested in isolation but must be approved and applied before deploying the Phase 5C backend.
+The [frontend integration notes](docs/frontend-integration.md) describe implemented workflows and limitations. Migration 0008 is applied locally. Migration 0009 is also applied to the existing local database; other environments require their own reviewed migration deployment before running Phase 5C.
