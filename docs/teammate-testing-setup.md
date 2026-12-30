@@ -26,10 +26,10 @@ Keep the checkout and `portable/private/` in a folder accessible only to the tes
 
 ## Windows first start
 
-For the supplied ZIP, save it to Downloads, then extract it into a private folder and change into the project directory in PowerShell:
+For the Android development kit ZIP, save it to Downloads, then extract it into a private folder and change into the project directory in PowerShell:
 
 ```powershell
-Expand-Archive -LiteralPath "$HOME\Downloads\ResQksd_Synthetic_Testing.zip" -DestinationPath "$HOME\ResQksd-test"
+Expand-Archive -LiteralPath "$HOME\Downloads\ResQksd_Android_Development_Kit.zip" -DestinationPath "$HOME\ResQksd-test"
 Set-Location "$HOME\ResQksd-test\ResQksd"
 ```
 
@@ -76,6 +76,20 @@ From the project root, in PowerShell or a macOS terminal:
 ```sh
 docker compose --env-file portable/private/stack.env -f compose.synthetic.yml ps -a
 ```
+
+The synthetic backend defaults to `http://127.0.0.1:5001` for OSRM. Its
+localhost is inside the backend container, not the host Mac. To enable optional
+synthetic routing, first prepare `data/osrm/kasaragod.osrm.*` using the
+[routing guide](phase-7b-routing.md), then start the routing profile:
+
+```sh
+docker compose --env-file portable/private/stack.env -f compose.synthetic.yml --profile routing up -d
+```
+
+The routing sidecar shares the synthetic backend's network namespace and binds
+to its loopback port 5001; it publishes no OSRM port to the host. The graph is
+not included in the portable package. Without the sidecar, routing-dependent
+recommendations are marked unavailable and the rest of the stack can still run.
 
 The one-time `initialize-accounts` service is expected to exit successfully. If it fails:
 

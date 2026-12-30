@@ -11,7 +11,7 @@ ResQksd is a disaster-response coordination project for Kasaragod district, Kera
 | Phase 4 — database and data import | Complete for the seven available datasets, with outstanding data-quality reviews. Two optional resource-inventory datasets were not available. |
 | Database security and schema | Migrations `0001`–`0009` have been applied to the existing local `resqksd` database. The application uses a restricted database login; source ingestion and private boat-owner data are separated from it. |
 | Phase 5 — backend and frontend | Incident, resource, assignment, relief, reporting, internal messaging and notification functionality has been implemented. The existing frontend is connected to the API. Manual testing and refinement remain. |
-| GIS, routing and AI | A coordinate plot uses database locations. Full GIS maps, routing and AI features have not been implemented. |
+| GIS, routing and AI | An interactive OpenStreetMap view uses database locations and supports incident location selection and local OSRM road estimates. AI features have not been implemented. |
 
 The migration and import status above describes the **existing local environment**, not a fresh clone. Migrations and imports are not run automatically by the application. Source information and operational availability can be incomplete or unverified; unknown values must not be treated as zero.
 
@@ -22,9 +22,9 @@ The migration and import status above describes the **existing local environment
 - Resource inventory and reported availability, assignments, department acceptance and field progress.
 - Relief camp status, occupancy and verified capacity.
 - Role-scoped dashboards and reports, internal notifications, and interdepartmental messages.
-- A point plot of available facility and incident coordinates from the database.
+- An interactive map of available facility and authorized incident coordinates from the database.
 
-Notifications are internal to the application; emergency SMS and email are not configured. The plot is not a road map or navigation tool. The interface still lacks controls for camp resource requests and browsing field reports, although related API endpoints exist. Preparedness content, photo uploads, account recovery and email verification are not connected. See [frontend integration notes](backend/docs/frontend-integration.md) for the detailed scope.
+Notifications are internal to the application; emergency SMS and email are not configured. Routing estimates require the separate local OSRM service and do not reflect live hazards or traffic. The interface still lacks controls for camp resource requests and browsing field reports, although related API endpoints exist. Preparedness content, photo uploads, account recovery and email verification are not connected. See [map setup and privacy notes](docs/phase-7a-map.md), [local routing setup](docs/phase-7b-routing.md), and [frontend integration notes](backend/docs/frontend-integration.md).
 
 ## Run the existing local application
 

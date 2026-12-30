@@ -13,6 +13,8 @@ import { OperationsController } from './operations/operations.controller';
 import { OperationsService } from './operations/operations.service';
 import { CommunicationsController } from './communications/communications.controller';
 import { CommunicationsService } from './communications/communications.service';
+import { RoutingModule } from './routing/routing.module';
+import { RecommendationsModule } from './recommendations/recommendations.module';
 
 @ApiTags('health') @Controller('health')
 export class HealthController {
@@ -30,7 +32,7 @@ export class HealthController {
   }
 }
 @Module({
-  imports:[DatabaseModule,JwtModule.register({}),ThrottlerModule.forRoot([{ttl:60000,limit:process.env.NODE_ENV==='test'?600:60}])],
+  imports:[DatabaseModule,JwtModule.register({}),RoutingModule,RecommendationsModule,ThrottlerModule.forRoot([{ttl:60000,limit:process.env.NODE_ENV==='test'?600:60}])],
   controllers:[HealthController,AuthController,ReferenceController,OperationsController,CommunicationsController],
   providers:[AuthService,AuthGuard,RolesGuard,ReferenceService,OperationsService,CommunicationsService,{provide:APP_GUARD,useClass:ThrottlerGuard}],
 })

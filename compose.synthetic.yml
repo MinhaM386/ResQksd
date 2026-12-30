@@ -39,6 +39,7 @@ services:
       NODE_ENV: test
       HOST: 0.0.0.0
       PORT: 3000
+      OSRM_URL: http://127.0.0.1:5001
       DATABASE_URL: postgresql://resqksd_backend_login@db:5432/resqksd_synthetic
       PGPASSFILE: /tmp/backend.pgpass
       CORS_ORIGINS: http://127.0.0.1:5174
@@ -56,6 +57,16 @@ services:
       interval: 10s
       timeout: 5s
       retries: 12
+  routing:
+    profiles: ["routing"]
+    image: ghcr.io/project-osrm/osrm-backend@sha256:e1929ae2818226284d7ef007329098a30851c11528ab3712bc9c8d68da78278b
+    network_mode: "service:backend"
+    command: ["osrm-routed", "--algorithm", "mld", "--verbosity", "NONE", "--ip", "127.0.0.1", "--port", "5001", "/data/kasaragod.osrm"]
+    volumes:
+      - ./data/osrm:/data:ro
+    depends_on:
+      backend:
+        condition: service_healthy
   frontend:
     build:
       context: .

@@ -38,6 +38,7 @@ not verified live operational availability. Missing capacities remain null.
 | POST, GET | `/incidents` | Create report; paginated role-scoped list |
 | GET | `/incidents/:id` | Reporter, oversight or assigned department |
 | GET | `/incidents/:id/history` | Record-scoped incident status history |
+| GET | `/incidents/:id/recommendations` | Read-only, role-scoped provisional resource recommendations; see [policy and limits](../../docs/phase-7c1-recommendations.md) |
 | PATCH | `/incidents/:id/verification` | DEOC/admin verification |
 | PATCH | `/incidents/:id/classification` | DEOC/admin category and severity |
 | PATCH | `/incidents/:id/status` | DEOC/admin lifecycle transition |

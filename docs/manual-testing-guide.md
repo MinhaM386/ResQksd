@@ -7,6 +7,12 @@ Two local instances are available. The main instance uses the real imported data
 | Main | http://127.0.0.1:5173/ | http://127.0.0.1:3000/api/v1 | http://127.0.0.1:3000/api/docs |
 | Synthetic | http://127.0.0.1:35173/ | http://127.0.0.1:35439/api/v1 | http://127.0.0.1:35439/api/docs |
 
+For local road routing, start the OSRM service on `127.0.0.1:5001` using the
+[routing guide](phase-7b-routing.md). Set `OSRM_URL=http://127.0.0.1:5001`
+when starting either local backend. The automated synthetic browser workflow
+uses the real graph for two synthetic vehicles; it requires the isolated test
+backend and frontend ports above and refuses a non-synthetic database socket.
+
 ## Main login and startup
 
 Use the administrator email and password you entered during administrator provisioning. Do not send them in chat. The sign-in screen does not have a mock role selector. Session tokens stay in the browser tab's memory; a refresh requires sign-in again. Sign out using the arrow at the bottom of the sidebar.

@@ -1,0 +1,9 @@
+services:
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend@sha256:e1929ae2818226284d7ef007329098a30851c11528ab3712bc9c8d68da78278b
+    command: ["osrm-routed", "--algorithm", "mld", "--verbosity", "NONE", "--ip", "0.0.0.0", "--port", "5000", "/data/kasaragod.osrm"]
+    ports:
+      - "127.0.0.1:5001:5000"
+    volumes:
+      - ./data/osrm:/data:ro
+    restart: "no"

@@ -35,3 +35,6 @@ __pycache__/
 
 # Locally generated credentials for the disposable teammate environment
 /portable/private/
+
+# Local OpenStreetMap extracts and generated OSRM graph
+/data/osrm/
